@@ -37,35 +37,17 @@ if (enquiryForm) {
   enquiryForm.addEventListener("submit", () => {
     const bodyField = enquiryForm.querySelector('input[name="body"]');
     const name = enquiryForm.querySelector("#enquiry-name").value.trim();
-    const email = enquiryForm.querySelector("#enquiry-email").value.trim();
     const service = enquiryForm.querySelector("#enquiry-service").value;
     const phone = enquiryForm.querySelector("#enquiry-phone").value.trim();
     const message = enquiryForm.querySelector("#enquiry-message").value.trim();
 
     bodyField.value = [
       `Name: ${name}`,
-      `Email: ${email}`,
       `Phone: ${phone}`,
       `Service: ${service}`,
       "",
       "Enquiry:",
       message || "No additional details provided.",
-    ].join("\n");
-  });
-}
-
-const clientAccessForm = document.querySelector("#client-access-form");
-
-if (clientAccessForm) {
-  clientAccessForm.addEventListener("submit", () => {
-    const bodyField = clientAccessForm.querySelector('input[name="body"]');
-    const email = clientAccessForm.querySelector("#client-access-email").value.trim();
-
-    bodyField.value = [
-      "Client portal access request",
-      `Email: ${email}`,
-      "",
-      "Please follow up with client access details.",
     ].join("\n");
   });
 }
