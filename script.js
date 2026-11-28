@@ -37,17 +37,39 @@ if (enquiryForm) {
   enquiryForm.addEventListener("submit", () => {
     const bodyField = enquiryForm.querySelector('input[name="body"]');
     const name = enquiryForm.querySelector("#enquiry-name").value.trim();
+    const email = enquiryForm.querySelector("#enquiry-email").value.trim();
     const service = enquiryForm.querySelector("#enquiry-service").value;
     const phone = enquiryForm.querySelector("#enquiry-phone").value.trim();
     const message = enquiryForm.querySelector("#enquiry-message").value.trim();
 
     bodyField.value = [
       `Name: ${name}`,
+      `Email: ${email || "Not provided"}`,
       `Phone: ${phone}`,
       `Service: ${service}`,
       "",
-      "Enquiry:",
+      "Question / enquiry:",
       message || "No additional details provided.",
+    ].join("\n");
+  });
+}
+
+const clientAccessForm = document.querySelector("#client-access-form");
+
+if (clientAccessForm) {
+  clientAccessForm.addEventListener("submit", () => {
+    const bodyField = clientAccessForm.querySelector('input[name="body"]');
+    const name = clientAccessForm.querySelector("#client-access-name").value.trim();
+    const email = clientAccessForm.querySelector("#client-access-email").value.trim();
+    const project = clientAccessForm.querySelector("#client-access-project").value.trim();
+
+    bodyField.value = [
+      "Client access request",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Company or project: ${project || "Not provided"}`,
+      "",
+      "Please follow up with client access details.",
     ].join("\n");
   });
 }

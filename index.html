@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="IT Tech Constant helps businesses and entrepreneurs move forward with thoughtful technology, SaaS, web development, AI automation, and digital growth."
+      content="THE ENTREPRENEUR helps businesses and entrepreneurs move forward with thoughtful technology, SaaS, web development, AI automation, and digital growth."
     />
     <meta name="theme-color" content="#f7f7f5" />
-    <title>IT Tech Constant — Technology for what's next</title>
+    <title>THE ENTREPRENEUR — Technology for what's next</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M18 20h28v5H35v20h-6V25H18z' fill='%23f7f7f5'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
@@ -18,9 +18,9 @@
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="#top" aria-label="IT Tech Constant home">
-          <span class="brand-mark" aria-hidden="true">IT</span>
-          <span class="brand-name">IT Tech <span>Constant</span></span>
+        <a class="brand" href="#top" aria-label="THE ENTREPRENEUR home">
+          <span class="brand-mark" aria-hidden="true">TE</span>
+          <span class="brand-name">THE ENTREPRENEUR</span>
         </a>
         <button
           class="menu-toggle"
@@ -63,7 +63,7 @@
             <img
               class="hero-portrait"
               src="assets/mrutyunjaya-das.jpg"
-              alt="Mrutyunjaya Das, founder of IT Tech Constant"
+              alt="Mrutyunjaya Das, entrepreneur and technology strategist"
               fetchpriority="high"
             />
           </div>
@@ -232,16 +232,60 @@
             <p class="eyebrow"><span class="section-number">04</span> Your next step starts here</p>
             <h2 id="contact-title">Let’s make<br />something <span>move.</span></h2>
             <p>Tell me what you’re working on. We can start with a conversation and find the right way forward.</p>
-            <a
-              class="button button-light"
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=consultingfirm000%40gmail.com&amp;su=IT%20Tech%20Constant%20enquiry"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Compose an email to IT Tech Constant in Gmail"
-            >Email IT Tech Constant <span aria-hidden="true">↗</span></a>
+            <div class="contact-actions">
+              <a
+                class="button button-light"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=consultingfirm000%40gmail.com&amp;su=THE%20ENTREPRENEUR%20enquiry"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Compose an email to THE ENTREPRENEUR in Gmail"
+              >Email us <span aria-hidden="true">↗</span></a>
+              <a
+                class="button button-whatsapp"
+                href="https://wa.me/919777665236"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact THE ENTREPRENEUR on WhatsApp"
+              >Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="enquiry-details client-access-details">
+              <summary>
+                <span>Client sign-in / request access</span>
+                <span class="enquiry-toggle" aria-hidden="true">+</span>
+              </summary>
+              <p class="enquiry-note">A secure sign-in portal isn’t connected to this portfolio yet. Existing clients can request access by email. Don’t enter a password here.</p>
+              <form
+                class="enquiry-form"
+                id="client-access-form"
+                action="https://mail.google.com/mail/"
+                method="get"
+                target="_blank"
+                rel="noopener"
+              >
+                <input type="hidden" name="view" value="cm" />
+                <input type="hidden" name="fs" value="1" />
+                <input type="hidden" name="to" value="consultingfirm000@gmail.com" />
+                <input type="hidden" name="su" value="Client access request — THE ENTREPRENEUR" />
+                <input type="hidden" name="body" value="" />
+                <div class="form-field">
+                  <label for="client-access-name">Your name</label>
+                  <input id="client-access-name" type="text" autocomplete="name" maxlength="120" required />
+                </div>
+                <div class="form-field">
+                  <label for="client-access-email">Email address</label>
+                  <input id="client-access-email" type="email" autocomplete="email" maxlength="254" required />
+                </div>
+                <div class="form-field">
+                  <label for="client-access-project">Company or project <span>(optional)</span></label>
+                  <input id="client-access-project" type="text" autocomplete="organization" maxlength="120" />
+                </div>
+                <button class="button button-light form-submit" type="submit">Request client access <span aria-hidden="true">↗</span></button>
+                <p class="form-disclaimer">Your request opens as an email draft for you to review and send. This site doesn’t store your details.</p>
+              </form>
+            </details>
             <details class="enquiry-details">
               <summary>
-                <span>Or send a quick enquiry</span>
+                <span>Ask a question / send an enquiry</span>
                 <span class="enquiry-toggle" aria-hidden="true">+</span>
               </summary>
               <p class="enquiry-note">Share a few details and we’ll prepare an email for you to review and send.</p>
@@ -263,6 +307,10 @@
                   <input id="enquiry-name" type="text" autocomplete="name" maxlength="120" required />
                 </div>
                 <div class="form-field">
+                  <label for="enquiry-email">Email address <span>(optional)</span></label>
+                  <input id="enquiry-email" type="email" autocomplete="email" maxlength="254" />
+                </div>
+                <div class="form-field">
                   <label for="enquiry-service">Service you’re interested in</label>
                   <select id="enquiry-service" required>
                     <option value="">Choose a service</option>
@@ -282,7 +330,7 @@
                   <input id="enquiry-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" required />
                 </div>
                 <div class="form-field">
-                  <label for="enquiry-message">What would you like help with? <span>(optional)</span></label>
+                  <label for="enquiry-message">Your question or query <span>(optional)</span></label>
                   <textarea id="enquiry-message" rows="3" maxlength="1000"></textarea>
                 </div>
                 <button class="button button-light form-submit" type="submit">Continue to email <span aria-hidden="true">↗</span></button>
@@ -303,6 +351,17 @@
             </a>
             <a
               class="contact-item"
+              href="https://wa.me/919777665236"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with THE ENTREPRENEUR on WhatsApp"
+            >
+              <span class="contact-label">WHATSAPP</span>
+              <span class="contact-value">+91 97776 65236</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="contact-item"
               href="https://www.linkedin.com/in/mrutyunjayadas"
               target="_blank"
               rel="noopener noreferrer"
@@ -319,12 +378,12 @@
 
     <footer class="site-footer">
       <div class="page-shell footer-inner">
-        <a class="brand footer-brand" href="#top" aria-label="IT Tech Constant, back to top">
-          <span class="brand-mark" aria-hidden="true">IT</span>
-          <span class="brand-name">IT Tech <span>Constant</span></span>
+        <a class="brand footer-brand" href="#top" aria-label="THE ENTREPRENEUR, back to top">
+          <span class="brand-mark" aria-hidden="true">TE</span>
+          <span class="brand-name">THE ENTREPRENEUR</span>
         </a>
         <p>Independent thinking. Connected solutions.</p>
-        <span class="footer-copyright">© <span id="current-year">2026</span> IT Tech Constant</span>
+        <span class="footer-copyright">© <span id="current-year">2026</span> THE ENTREPRENEUR</span>
       </div>
     </footer>
   </body>
