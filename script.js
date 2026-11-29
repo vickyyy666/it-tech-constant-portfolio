@@ -71,6 +71,42 @@ if (clientAccessForm) {
 
 const servicesSection = document.querySelector(".services-section");
 
+const serviceCards = document.querySelectorAll(".service-card");
+const canHoverServices = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (canHoverServices) {
+  serviceCards.forEach((card) => {
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || card.open) {
+        return;
+      }
+
+      card.dataset.hoverOpened = "true";
+      card.open = true;
+    });
+
+    card.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse" || card.dataset.hoverOpened !== "true") {
+        return;
+      }
+
+      delete card.dataset.hoverOpened;
+      card.open = false;
+    });
+
+    card.addEventListener("click", (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("summary") &&
+        card.dataset.hoverOpened === "true"
+      ) {
+        event.preventDefault();
+        delete card.dataset.hoverOpened;
+      }
+    });
+  });
+}
+
 if (
   servicesSection &&
   "IntersectionObserver" in window &&
