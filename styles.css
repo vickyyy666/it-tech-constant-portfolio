@@ -653,6 +653,24 @@ h2 {
   animation-delay: 180ms;
 }
 
+@keyframes service-dropdown-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.service-card[data-hover-closing="true"] .service-image,
+.service-card[data-hover-closing="true"] p,
+.service-card[data-hover-closing="true"] > a {
+  animation: service-dropdown-exit 220ms ease both;
+}
+
 .service-number {
   color: var(--accent);
   font-size: 11px;

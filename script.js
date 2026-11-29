@@ -75,25 +75,111 @@ const serviceCards = document.querySelectorAll(".service-card");
 const canHoverServices = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 if (canHoverServices) {
-  serviceCards.forEach((card) => {
-    let hoverOpenTimer;
-    let hoverOpenedByPointer = false;
+  const hoverOpenTimers = new WeakMap();
+  const hoverCloseTimers = new WeakMap();
+  const hoverExitTimers = new WeakMap();
+  const hoverCloseDelay = 500;
+  const hoverExitDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220;
 
-    card.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "mouse" || card.open) {
+  const clearHoverTimer = (timers, card) => {
+    const timer = timers.get(card);
+
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      timers.delete(card);
+    }
+  };
+
+  const cancelHoverClosures = () => {
+    serviceCards.forEach((card) => clearHoverTimer(hoverCloseTimers, card));
+  };
+
+  const closeHoverPreview = (card) => {
+    if (card.dataset.hoverOpened !== "true") {
+      return;
+    }
+
+    delete card.dataset.hoverOpened;
+
+    if (hoverExitDuration === 0) {
+      card.open = false;
+      return;
+    }
+
+    card.dataset.hoverClosing = "true";
+    const timer = window.setTimeout(() => {
+      if (card.dataset.hoverClosing !== "true") {
         return;
       }
 
-      hoverOpenTimer = window.setTimeout(() => {
-        hoverOpenTimer = undefined;
+      delete card.dataset.hoverClosing;
+      card.open = false;
+      hoverExitTimers.delete(card);
+    }, hoverExitDuration);
+
+    hoverExitTimers.set(card, timer);
+  };
+
+  const scheduleHoverClosures = () => {
+    serviceCards.forEach((card) => {
+      if (card.dataset.hoverOpened !== "true") {
+        return;
+      }
+
+      clearHoverTimer(hoverCloseTimers, card);
+      const timer = window.setTimeout(() => {
+        hoverCloseTimers.delete(card);
+        closeHoverPreview(card);
+      }, hoverCloseDelay);
+
+      hoverCloseTimers.set(card, timer);
+    });
+  };
+
+  serviceCards.forEach((card) => {
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") {
+        return;
+      }
+
+      const exitTimer = hoverExitTimers.get(card);
+
+      if (card.open && card.dataset.hoverOpened !== "true" && exitTimer === undefined) {
+        return;
+      }
+
+      cancelHoverClosures();
+
+      if (exitTimer !== undefined) {
+        clearHoverTimer(hoverExitTimers, card);
+        delete card.dataset.hoverClosing;
+        card.dataset.hoverOpened = "true";
+        return;
+      }
+
+      if (card.dataset.hoverOpened === "true") {
+        return;
+      }
+
+      clearHoverTimer(hoverOpenTimers, card);
+      const timer = window.setTimeout(() => {
+        hoverOpenTimers.delete(card);
 
         if (card.open) {
           return;
         }
 
-        hoverOpenedByPointer = true;
+        serviceCards.forEach((otherCard) => {
+          if (otherCard !== card) {
+            closeHoverPreview(otherCard);
+          }
+        });
+
+        card.dataset.hoverOpened = "true";
         card.open = true;
       }, 500);
+
+      hoverOpenTimers.set(card, timer);
     });
 
     card.addEventListener("pointerleave", (event) => {
@@ -101,23 +187,18 @@ if (canHoverServices) {
         return;
       }
 
-      window.clearTimeout(hoverOpenTimer);
-      hoverOpenTimer = undefined;
-
-      if (hoverOpenedByPointer) {
-        hoverOpenedByPointer = false;
-        card.open = false;
-      }
+      clearHoverTimer(hoverOpenTimers, card);
+      scheduleHoverClosures();
     });
 
     card.addEventListener("click", (event) => {
       if (event.target instanceof Element && event.target.closest("summary")) {
-        window.clearTimeout(hoverOpenTimer);
-        hoverOpenTimer = undefined;
+        clearHoverTimer(hoverOpenTimers, card);
 
-        if (hoverOpenedByPointer) {
+        if (card.dataset.hoverOpened === "true") {
           event.preventDefault();
-          hoverOpenedByPointer = false;
+          clearHoverTimer(hoverCloseTimers, card);
+          delete card.dataset.hoverOpened;
         }
       }
     });
