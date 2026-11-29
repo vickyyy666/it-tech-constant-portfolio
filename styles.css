@@ -637,10 +637,8 @@ h2 {
   margin: 0;
   object-fit: contain;
   mix-blend-mode: multiply;
-  opacity: 0.24;
+  opacity: 0.42;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse, #000 35%, transparent 100%);
 }
 
 .service-summary,
