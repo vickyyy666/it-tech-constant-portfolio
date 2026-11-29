@@ -306,6 +306,13 @@ h2 span {
   text-decoration: none;
 }
 
+.hero-actions > .text-link {
+  min-height: 49px;
+  padding-inline: 16px;
+  background: var(--ink);
+  color: var(--white);
+}
+
 .text-link span {
   color: var(--accent);
   font-size: 15px;
