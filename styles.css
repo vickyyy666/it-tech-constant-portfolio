@@ -234,6 +234,14 @@ h1 {
   line-height: 0.98;
 }
 
+.hero h1 {
+  max-width: 640px;
+  font-size: clamp(40px, 5.5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -2.5px;
+  line-height: 1.08;
+}
+
 h1 span,
 h2 span {
   color: #898985;
