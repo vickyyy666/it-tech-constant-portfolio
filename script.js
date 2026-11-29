@@ -1,10 +1,5 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
-const currentYear = document.querySelector("#current-year");
-
-if (currentYear) {
-  currentYear.textContent = String(new Date().getFullYear());
-}
 
 if (menuToggle && navigation) {
   const closeMenu = () => {
