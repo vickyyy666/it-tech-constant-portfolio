@@ -237,8 +237,8 @@ h1 {
 .hero h1 {
   max-width: 640px;
   font-size: clamp(40px, 5.5vw, 64px);
-  font-weight: 500;
-  letter-spacing: -2.5px;
+  font-weight: 650;
+  letter-spacing: -2.2px;
   line-height: 1.08;
 }
 
@@ -252,11 +252,11 @@ h2 span {
 }
 
 .hero-intro {
-  max-width: 430px;
+  max-width: 450px;
   margin-bottom: 30px;
-  color: #696964;
-  font-size: 15px;
-  line-height: 1.8;
+  color: #555550;
+  font-size: 17px;
+  line-height: 1.7;
 }
 
 .hero-actions {
@@ -596,6 +596,8 @@ h2 {
 
 .service-card[open] {
   background: var(--white);
+  min-height: 340px;
+  grid-column: 1 / -1;
 }
 
 .service-card:not([open]) > :not(summary) {
@@ -635,24 +637,40 @@ h2 {
 
 .service-image {
   position: absolute;
-  right: 20px;
-  bottom: 24px;
+  top: 96px;
+  right: 24px;
   z-index: 0;
-  width: min(52%, 320px);
-  height: 190px;
+  width: min(35%, 360px);
+  height: 220px;
   display: block;
   margin: 0;
   object-fit: contain;
   mix-blend-mode: multiply;
-  opacity: 0.62;
+  opacity: 0.9;
   pointer-events: none;
 }
 
-.service-summary,
-.service-card p,
-.service-card > a {
-  position: relative;
-  z-index: 1;
+.service-card[open] p {
+  max-width: min(58%, 640px);
+  text-align: left;
+}
+
+.service-card[open] .service-title {
+  text-align: center;
+}
+
+.service-card[open] > a {
+  width: auto;
+  display: inline-flex;
+  justify-content: flex-start;
+  margin: 0 24px 24px;
+  text-align: left;
+}
+
+.service-card[open] .service-image {
+  justify-self: center;
+  align-self: center;
+  object-position: center;
 }
 
 .service-title {
@@ -1221,7 +1239,7 @@ h2 {
 
   .hero-intro {
     max-width: 450px;
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .hero-actions {
@@ -1296,21 +1314,42 @@ h2 {
     padding: 0;
   }
 
+  .service-card[open] {
+    min-height: 0;
+  }
+
+  .service-card[open] .service-image {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(100%, 450px);
+    height: 150px;
+    margin: 0 auto 16px;
+  }
+
   .service-summary {
     grid-template-columns: 20px 38px minmax(0, 1fr) 28px;
     gap: 11px;
     padding: 18px 16px;
   }
 
-  .service-image {
-    right: 12px;
-    width: min(54%, 260px);
-    height: 150px;
-  }
-
   .service-card p {
     max-width: 390px;
     padding: 0 16px 16px;
+  }
+
+  .service-card[open] p {
+    max-width: 390px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .service-card[open] > a {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 0 0 20px;
+    text-align: center;
   }
 
   .service-number {
@@ -1408,9 +1447,6 @@ h2 {
     gap: 8px;
   }
 
-  .service-image {
-    height: 125px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
