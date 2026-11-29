@@ -627,16 +627,27 @@ h2 {
 }
 
 .service-image {
-  width: calc(100% - 48px);
-  max-width: 560px;
-  height: 220px;
+  position: absolute;
+  right: 20px;
+  bottom: 24px;
+  z-index: 0;
+  width: min(52%, 320px);
+  height: 190px;
   display: block;
-  margin: 0 24px 20px;
-  padding: 14px;
-  border: 1px solid #e6e5e1;
-  background: linear-gradient(145deg, #f3f4f2, #e9edee);
+  margin: 0;
   object-fit: contain;
   mix-blend-mode: multiply;
+  opacity: 0.16;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse, #000 35%, transparent 100%);
+}
+
+.service-summary,
+.service-card p,
+.service-card > a {
+  position: relative;
+  z-index: 1;
 }
 
 .service-title {
@@ -1287,10 +1298,9 @@ h2 {
   }
 
   .service-image {
-    width: calc(100% - 32px);
-    height: 180px;
-    margin: 0 16px 16px;
-    padding: 10px;
+    right: 12px;
+    width: min(54%, 260px);
+    height: 150px;
   }
 
   .service-card p {
@@ -1394,7 +1404,7 @@ h2 {
   }
 
   .service-image {
-    height: 150px;
+    height: 125px;
   }
 }
 
