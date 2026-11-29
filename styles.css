@@ -722,9 +722,9 @@ h2 {
 .audience-intro {
   max-width: 430px;
   margin: 24px 0 0;
-  color: #6e6e69;
-  font-size: 14px;
-  line-height: 1.8;
+  color: #555550;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .audience-detail {
@@ -738,14 +738,14 @@ h2 {
 
 .audience-index {
   color: var(--accent);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.1px;
+  letter-spacing: 1px;
 }
 
 .audience-detail h3 {
   margin: 9px 0 7px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.5px;
 }
@@ -753,9 +753,9 @@ h2 {
 .audience-detail p {
   max-width: 470px;
   margin-bottom: 0;
-  color: #6e6e69;
-  font-size: 13px;
-  line-height: 1.8;
+  color: #555550;
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 .about-section {
