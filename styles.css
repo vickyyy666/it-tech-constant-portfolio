@@ -345,7 +345,7 @@ h2 span {
   padding: 9px;
   border: 1px solid #e4e0dc;
   background: var(--white);
-  border-radius: 50%;
+  border-radius: 0;
   box-shadow: 0 0 0 5px var(--accent-soft), 0 14px 36px rgb(28 28 26 / 14%);
   overflow: hidden;
 }
@@ -357,7 +357,7 @@ h2 span {
   object-fit: cover;
   object-position: center 24%;
   filter: saturate(0.86) contrast(1.03);
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .portrait-caption {
