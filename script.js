@@ -76,32 +76,49 @@ const canHoverServices = window.matchMedia("(hover: hover) and (pointer: fine)")
 
 if (canHoverServices) {
   serviceCards.forEach((card) => {
+    let hoverOpenTimer;
+    let hoverOpenedByPointer = false;
+
     card.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "mouse" || card.open) {
         return;
       }
 
-      card.dataset.hoverOpened = "true";
-      card.open = true;
+      hoverOpenTimer = window.setTimeout(() => {
+        hoverOpenTimer = undefined;
+
+        if (card.open) {
+          return;
+        }
+
+        hoverOpenedByPointer = true;
+        card.open = true;
+      }, 500);
     });
 
     card.addEventListener("pointerleave", (event) => {
-      if (event.pointerType !== "mouse" || card.dataset.hoverOpened !== "true") {
+      if (event.pointerType !== "mouse") {
         return;
       }
 
-      delete card.dataset.hoverOpened;
-      card.open = false;
+      window.clearTimeout(hoverOpenTimer);
+      hoverOpenTimer = undefined;
+
+      if (hoverOpenedByPointer) {
+        hoverOpenedByPointer = false;
+        card.open = false;
+      }
     });
 
     card.addEventListener("click", (event) => {
-      if (
-        event.target instanceof Element &&
-        event.target.closest("summary") &&
-        card.dataset.hoverOpened === "true"
-      ) {
-        event.preventDefault();
-        delete card.dataset.hoverOpened;
+      if (event.target instanceof Element && event.target.closest("summary")) {
+        window.clearTimeout(hoverOpenTimer);
+        hoverOpenTimer = undefined;
+
+        if (hoverOpenedByPointer) {
+          event.preventDefault();
+          hoverOpenedByPointer = false;
+        }
       }
     });
   });
