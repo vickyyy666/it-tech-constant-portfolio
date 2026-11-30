@@ -1152,14 +1152,17 @@ h2 {
   margin-top: 22px;
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #aaa9a4;
-  font-size: 9px;
+  gap: 10px;
+  color: #efeee9;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
 }
 
 .contact-note .note-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   background: #d69077;
 }
 
