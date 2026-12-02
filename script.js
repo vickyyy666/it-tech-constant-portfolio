@@ -73,14 +73,16 @@ const servicesSection = document.querySelector(".services-section");
 
 const serviceCards = document.querySelectorAll(".service-card");
 const servicesGrid = document.querySelector(".services-grid");
-const canHoverServices = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const canHoverServices = window.matchMedia(
+  "(hover: hover) and (pointer: fine) and (min-width: 701px)",
+).matches;
 
 if (canHoverServices && servicesGrid) {
   const hoverOpenTimers = new WeakMap();
   const hoverCloseTimers = new WeakMap();
   const hoverExitTimers = new WeakMap();
-  const hoverCloseDelay = 500;
-  const hoverExitDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220;
+  const hoverCloseDelay = 420;
+  const hoverExitDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
   let hoveredServiceCard;
 
   const clearHoverTimer = (timers, card) => {
@@ -96,14 +98,18 @@ if (canHoverServices && servicesGrid) {
     serviceCards.forEach((card) => clearHoverTimer(hoverCloseTimers, card));
   };
 
-  const closeHoverPreview = (card) => {
+  const closeHoverPreview = (card, animate = true) => {
     if (card.dataset.hoverOpened !== "true") {
-      return;
+      if (animate || !card.open) {
+        return;
+      }
+    } else {
+      delete card.dataset.hoverOpened;
     }
 
-    delete card.dataset.hoverOpened;
-
-    if (hoverExitDuration === 0) {
+    if (!animate || hoverExitDuration === 0) {
+      clearHoverTimer(hoverExitTimers, card);
+      delete card.dataset.hoverClosing;
       card.open = false;
       return;
     }
@@ -197,13 +203,13 @@ if (canHoverServices && servicesGrid) {
 
         serviceCards.forEach((otherCard) => {
           if (otherCard !== card) {
-            closeHoverPreview(otherCard);
+            closeHoverPreview(otherCard, false);
           }
         });
 
         card.dataset.hoverOpened = "true";
         card.open = true;
-      }, 500);
+      }, 350);
 
       hoverOpenTimers.set(card, timer);
     });
