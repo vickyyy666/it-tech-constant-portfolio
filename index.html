@@ -9,9 +9,9 @@
     />
     <meta name="theme-color" content="#ffffff" />
     <title>IT Tech Constant — Technology for what's next</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M12 43 39 16h12L24 43zm14 7 28-28v12L38 50zM6 29l13-13h12L6 41z' fill='%231477d4'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="styles.css?v=portfolio-layout-refresh-1" />
-    <script src="script.js?v=services-animation-8" defer></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%231477d4' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 42c-4-3-7-8-7-14a14 14 0 0 1 28 0c0 6-3 11-7 14-2 2-3 4-3 7H28c0-3-1-5-3-7Z'/%3E%3Cpath d='M28 54h8M29 49h6M32 5v5M7 28h7M50 28h7M14 10l5 5M50 10l-5 5'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=portfolio-motion-theme-3" />
+    <script src="script.js?v=portfolio-motion-theme-4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -19,12 +19,29 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#top" aria-label="Mrutyunjaya Das, entrepreneur — home">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="innovation-icon" viewBox="0 0 48 48" fill="none">
+              <path d="M17 29c-2.8-2.2-4.5-5.3-4.5-9A11.5 11.5 0 0 1 24 8.5 11.5 11.5 0 0 1 35.5 20c0 3.7-1.7 6.8-4.5 9-1.5 1.2-2.5 3.2-2.5 5.3h-9c0-2.1-1-4.1-2.5-5.3Z" />
+              <path d="M19.5 39.5h9M20.5 35h7M24 2v3M5.5 20h3M39.5 20h3M10.5 7l2.2 2.2M37.5 7l-2.2 2.2" />
+            </svg>
+          </span>
           <span class="brand-copy">
             <span class="brand-founder">Mrutyunjaya Das</span>
             <span class="brand-name">ENTREPRENEUR</span>
           </span>
         </a>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Switch to dark mode"
+        >
+          <svg class="innovation-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M17 29c-2.8-2.2-4.5-5.3-4.5-9A11.5 11.5 0 0 1 24 8.5 11.5 11.5 0 0 1 35.5 20c0 3.7-1.7 6.8-4.5 9-1.5 1.2-2.5 3.2-2.5 5.3h-9c0-2.1-1-4.1-2.5-5.3Z" />
+            <path d="M19.5 39.5h9M20.5 35h7M24 2v3M5.5 20h3M39.5 20h3M10.5 7l2.2 2.2M37.5 7l-2.2 2.2" />
+          </svg>
+        </button>
         <button
           class="menu-toggle"
           type="button"
@@ -67,8 +84,11 @@
             <div class="phone-camera" aria-hidden="true"></div>
             <div class="phone-screen">
               <div class="phone-screen-brand">
-                <span class="phone-brand-mark" aria-hidden="true"></span>
-                <span>IT TECH CONSTANT</span>
+                <img class="phone-founder-portrait" src="assets/mrutyunjaya-das.jpg" alt="" />
+                <span class="phone-founder-copy">
+                  <strong>Mrutyunjaya Das</strong>
+                  <span>Technology strategist</span>
+                </span>
               </div>
               <p class="phone-kicker">YOUR DIGITAL PARTNER</p>
               <p class="phone-headline">Build your<br /><strong>next step.</strong></p>
@@ -80,18 +100,6 @@
               </div>
               <div class="phone-screen-footer">Thoughtful tech. Practical support.<span aria-hidden="true">↗</span></div>
             </div>
-          </div>
-          <div class="portrait-caption">
-            <img
-              class="hero-portrait"
-              src="assets/mrutyunjaya-das.jpg"
-              alt="Mrutyunjaya Das, entrepreneur and technology strategist"
-              fetchpriority="high"
-            />
-            <span class="portrait-caption-copy">
-              <span class="caption-name">Mrutyunjaya Das</span>
-              <span class="caption-role">Technology strategist</span>
-            </span>
           </div>
         </div>
         <a class="scroll-cue" href="#services"><span>Scroll to explore</span><span aria-hidden="true">↓</span></a>
@@ -370,7 +378,7 @@
         </ol>
       </section>
 
-      <section class="engagement-section" aria-labelledby="engagement-title">
+      <section class="engagement-section" id="engagement" aria-labelledby="engagement-title">
         <div class="page-shell">
           <div class="section-heading">
             <div>
@@ -423,14 +431,41 @@
               >Email us <span aria-hidden="true">↗</span></a>
               <a
                 class="button button-whatsapp"
-                href="https://wa.me/919777665236"
+                href="https://wa.me/919777665236?text=Hi%20IT%20Tech%20Constant%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20project.%20Please%20let%20me%20know%20how%20you%20can%20help."
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Contact IT Tech Constant on WhatsApp"
+                aria-label="Open WhatsApp with a prepared message to IT Tech Constant"
               >Chat on WhatsApp <span aria-hidden="true">↗</span></a>
             </div>
+            <div class="quick-query">
+              <h3>Send a quick query</h3>
+              <p class="quick-query-intro">Write your question and we’ll prepare an email for you to review and send.</p>
+              <form
+                class="quick-query-form"
+                id="quick-query-form"
+                method="post"
+                action="mailto:consultingfirm000@gmail.com"
+                enctype="text/plain"
+                hidden
+              >
+                <div class="quick-query-field">
+                  <label for="quick-query-name">Your name</label>
+                  <input id="quick-query-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+                </div>
+                <div class="quick-query-field">
+                  <label for="quick-query-email">Your email</label>
+                  <input id="quick-query-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+                </div>
+                <div class="quick-query-field">
+                  <label for="quick-query-message">Your query</label>
+                  <textarea id="quick-query-message" name="message" rows="3" maxlength="1200" required></textarea>
+                </div>
+                <button class="button button-light quick-query-submit" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+                <p class="quick-query-note">This static website doesn’t send or store your query. Your email app opens a draft; press Send there to deliver it.</p>
+              </form>
+            </div>
             <p class="contact-privacy-note">
-              This site has no web form or client sign-in portal. To request access or discuss a project, use email or WhatsApp directly; never send passwords, authentication codes, payment details, or confidential customer data.
+              WhatsApp opens a message draft for you to send. Automatic thank-you replies must be enabled through WhatsApp Business; this website cannot send them. Never share passwords, authentication codes, payment details, or confidential customer data.
             </p>
           </div>
           <div class="contact-details">
@@ -446,10 +481,10 @@
             </a>
             <a
               class="contact-item"
-              href="https://wa.me/919777665236"
+              href="https://wa.me/919777665236?text=Hi%20IT%20Tech%20Constant%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20project.%20Please%20let%20me%20know%20how%20you%20can%20help."
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat with IT Tech Constant on WhatsApp"
+              aria-label="Open WhatsApp with a prepared message to IT Tech Constant"
             >
               <span class="contact-label">WHATSAPP</span>
               <span class="contact-value">+91 97776 65236</span>
@@ -473,16 +508,27 @@
 
     <footer class="site-footer">
       <div class="page-shell footer-inner">
-        <a class="brand footer-brand" href="#top" aria-label="Thanks for stopping by. Return to top">
-          <span class="footer-mark" aria-hidden="true"></span>
+        <a class="brand footer-brand" href="#top" aria-label="Mrutyunjaya Das, entrepreneur — return to top">
+          <span class="footer-mark" aria-hidden="true">
+            <svg class="innovation-icon" viewBox="0 0 48 48" fill="none">
+              <path d="M17 29c-2.8-2.2-4.5-5.3-4.5-9A11.5 11.5 0 0 1 24 8.5 11.5 11.5 0 0 1 35.5 20c0 3.7-1.7 6.8-4.5 9-1.5 1.2-2.5 3.2-2.5 5.3h-9c0-2.1-1-4.1-2.5-5.3Z" />
+              <path d="M19.5 39.5h9M20.5 35h7M24 2v3M5.5 20h3M39.5 20h3M10.5 7l2.2 2.2M37.5 7l-2.2 2.2" />
+            </svg>
+          </span>
           <span class="footer-signoff">
-            <span class="footer-signoff-title">Thanks for stopping by.</span>
-            <span class="footer-signoff-note">Here’s to what’s next.</span>
+            <span class="footer-signoff-title">Mrutyunjaya Das</span>
+            <span class="footer-signoff-note">ENTREPRENEUR</span>
           </span>
         </a>
         <p>Independent thinking. Connected solutions.</p>
-        <span class="footer-copyright">© 2027 IT TECH CONSTANT</span>
+        <span class="footer-copyright">© 2027 ENTREPRENEUR</span>
       </div>
     </footer>
+
+    <a class="section-next" href="#services" aria-label="Go to next section: Services" hidden>
+      <span class="section-next-kicker">NEXT SECTION</span>
+      <span class="section-next-title">Services</span>
+      <span class="section-next-arrow" aria-hidden="true">↓</span>
+    </a>
   </body>
 </html>
